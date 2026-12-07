@@ -116,6 +116,10 @@ Key fields:</p>
 <td>Opt-in write caching delay (<code dir="auto">0</code> = fsync before every ack)</td>
 </tr>
 <tr>
+<td><code dir="auto">drain_timeout_ms</code></td>
+<td>How long a node sent SIGTERM may drain (stop taking requests, answer those it took, hand its archive and export on) before it exits; default <code dir="auto">10000</code>. Keep the supervisor’s grace above it</td>
+</tr>
+<tr>
 <td><code dir="auto">dedup_window_ms</code></td>
 <td>Broker-side dedup window for native dedup IDs (unset = disabled)</td>
 </tr>

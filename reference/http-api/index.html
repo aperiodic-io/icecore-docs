@@ -216,6 +216,10 @@ gateway (handled automatically by the SDKs’ <code dir="auto">writer()</code>).
 <td><a href="/icecore-docs/integrations/otlp/">OpenTelemetry OTLP/HTTP</a> trace ingest (protobuf or JSON, optional gzip)</td>
 </tr>
 <tr>
+<td><code dir="auto">POST /v1/logs</code></td>
+<td><a href="/icecore-docs/integrations/otlp/">OpenTelemetry OTLP/HTTP</a> log ingest: each record in its trace’s stream (its conversation’s, if it names one), joined to its span by its ids (protobuf or JSON, optional gzip)</td>
+</tr>
+<tr>
 <td><code dir="auto">/v1/proxy/{upstream}/...</code></td>
 <td>Forward and record LLM calls into <code dir="auto">Icecore-Session</code>, or replay with <code dir="auto">Icecore-Replay</code> (<a href="/icecore-docs/use-cases/llm-cassettes/">cassettes</a>)</td>
 </tr>
