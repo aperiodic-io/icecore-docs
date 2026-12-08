@@ -18,6 +18,7 @@
 - [MCP](https://aperiodic-io.github.io/icecore-docs/integrations/mcp/): Expose Icecore streams to AI agents as Model Context Protocol tools, resources, and durable tasks.
 - [OpenAI Agents SDK](https://aperiodic-io.github.io/icecore-docs/integrations/openai-agents/): Persist OpenAI Agents SDK conversation history in a durable, fenced Icecore stream.
 - [OpenTelemetry](https://aperiodic-io.github.io/icecore-docs/integrations/otlp/): Export GenAI spans and log records over OTLP/HTTP directly into each conversation's Icecore stream.
+- [Query agent traces](https://aperiodic-io.github.io/icecore-docs/integrations/query-traces/): Query the otel_traces export's spans and messages tables on the object store with DuckDB, Polars, pyarrow, DataFusion, ClickHouse, Spark and Trino.
 - [Vercel AI SDK](https://aperiodic-io.github.io/icecore-docs/integrations/vercel-ai/): Drop-in replacement for Vercel's resumable-stream backed by Icecore instead of Redis.
 - [Architecture](https://aperiodic-io.github.io/icecore-docs/platform/architecture/): How Icecore's storage engine, leaderless replication, gateway, and control plane fit together.
 - [Configuration](https://aperiodic-io.github.io/icecore-docs/platform/configuration/): Essential JSON configuration settings for icecore-node and icecore-gateway.
