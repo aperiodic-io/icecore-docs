@@ -99,7 +99,7 @@ reads of a stream that is not tiered never hit the archive.</p>
 <p><strong>Parquet export (Delta table):</strong> A class with <code dir="auto">export: true</code> is also written to the node’s
 <code dir="auto">export</code> table as Parquet files under
 <code dir="auto">topic=&lt;stream&gt;/dt=&lt;YYYY-MM-DD&gt;/[hr=&lt;HH&gt;/]</code>, committed in a Delta log of its own
-(<code dir="auto">_delta_log/</code>), so DuckDB (<code dir="auto">delta_scan</code>), DataFusion, Spark or Trino read it with no Darkfiber
+(<code dir="auto">_delta_log/</code>), so DuckDB (<code dir="auto">delta_scan</code>), DataFusion, Spark or Trino read it with no Leader0
 decoder. Each row is the envelope: <code dir="auto">stream</code>, <code dir="auto">writer</code>, <code dir="auto">epoch</code>, <code dir="auto">seq</code>, <code dir="auto">event_time_us</code>,
 <code dir="auto">accept_ms</code>, <code dir="auto">key</code> and <code dir="auto">payload</code> (a trace-codec stream’s decoded). The export reads the node’s
 log behind what is durable, and never holds back its retention: a <code dir="auto">tier: true</code> class’s

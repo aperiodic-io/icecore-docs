@@ -124,6 +124,10 @@ Key fields:</p>
 <td>Broker-side dedup window for native dedup IDs (unset = disabled)</td>
 </tr>
 <tr>
+<td><code dir="auto">dedup_max_total_entries</code></td>
+<td>Dedup IDs kept across all streams (default: an eighth of the memory limit, about 28 bytes an ID). Past it the windows shorten, and within the current second the largest streams’ IDs are dropped: dedup IDs are then best effort for that second (<code dir="auto">icecore_dedup_capped_ids_total</code>)</td>
+</tr>
+<tr>
 <td><code dir="auto">delete_within_ms</code></td>
 <td>Target bound for physical removal of deleted stream bytes</td>
 </tr>
@@ -133,7 +137,7 @@ Key fields:</p>
 </tr>
 <tr>
 <td><code dir="auto">disk_reserve_bytes</code>, <code dir="auto">memory_reserve_bytes</code></td>
-<td>The write gate: while the data directory’s volume has less than <code dir="auto">disk_reserve_bytes</code> free (default two segments; <code dir="auto">0</code>: off), or the memory available is under <code dir="auto">memory_reserve_bytes</code> (default a tenth of the cgroup’s limit, off without one), clients’ appends are refused with the answer a client retries; repair, retention and deletes go on. <code dir="auto">icecore_write_gate_closed</code> and <code dir="auto">icecore_write_gate_refused_total</code> (by <code dir="auto">resource</code>) say so</td>
+<td>The write gate: while the data directory’s volume has less than <code dir="auto">disk_reserve_bytes</code> free (default two segments; <code dir="auto">0</code>: off), or the memory available is under <code dir="auto">memory_reserve_bytes</code> (default a tenth of the cgroup’s limit, off without one), clients’ appends are refused with the answer a client retries; repair, retention and deletes go on. <code dir="auto">icecore_write_gate_closed</code> and <code dir="auto">icecore_write_gate_refused_total</code> (by <code dir="auto">resource</code>) say so; <code dir="auto">icecore_write_gate_unknown</code> says a half it cannot measure (a volume that reports no size), which stays open</td>
 </tr>
 <tr>
 <td><code dir="auto">write_timeout_ms</code></td>
