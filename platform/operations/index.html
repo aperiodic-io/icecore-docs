@@ -135,6 +135,22 @@ one-way format bump.</p>
 <aside aria-label="One-way: segment format 2" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>One-way: segment format 2</p><div class="starlight-aside__content"><p>The release that brings each batch’s accept time (segment format 2) cannot be rolled back.
 Once a node has started on it, the previous release cannot read that node’s data: it refuses
 to start, naming the segment and its format, and writes nothing.</p></div></aside>
+<aside aria-label="Reader group positions: a late commit no longer moves a group back (peer protocol 9)" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Reader group positions: a late commit no longer moves a group back (peer protocol 9)</p><div class="starlight-aside__content"><p>From this release a group’s committed position is the furthest its commits reach on each
+writer’s log, not its newest commit by a node’s clock: a late or retried commit no longer moves
+a group back, and a client takes a group back on purpose with a rewind (<code dir="auto">Client::rewind</code>, Go’s
+<code dir="auto">Client.Rewind</code>, the HTTP door’s <code dir="auto">POST .../cursor?group=&amp;rewind=true</code>). Three things change at
+the upgrade:</p><ul>
+<li><strong>A group that went back under the old rule can rise again.</strong> A group taken back by
+committing an older position, rather than by a rewind, resumes at the furthest position any
+node still holds from before it went back, and stays there. Rewind such a group after the
+upgrade if it must stay back.</li>
+<li><strong>Clients before this release commit at generation 0.</strong> Their commits still count, but
+after a rewind a group ignores them: upgrade a group’s readers before anyone rewinds it.</li>
+<li><strong>Rolling back loses positions committed since.</strong> A node of the previous release cannot
+read a position committed by this one and answers that the group has none, so its readers
+resume where they start without one (<code dir="auto">Start::Committed</code>’s fallback). Roll back only before
+groups commit on this release, or expect those readers to read again from their fallback.</li>
+</ul></div></aside>
 <p>Upgrade in this order:</p>
 <ol>
 <li><strong>Storage nodes, one at a time.</strong> Wait for <code dir="auto">/health</code> (<code dir="auto">200</code>) and repair catch-up before

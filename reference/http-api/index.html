@@ -117,7 +117,7 @@ proxies and history.</li>
 </tr>
 <tr>
 <td><code dir="auto">GET</code>, <code dir="auto">POST /v1/streams/{stream}/cursor?group=</code></td>
-<td>Read (<code dir="auto">{cursor}</code>, <code dir="auto">""</code> if none) or commit a reader group’s position (used by <a href="/icecore-docs/use-cases/agent-mailboxes/">agent mailboxes</a>)</td>
+<td>Read (<code dir="auto">{cursor, generation}</code>, <code dir="auto">""</code> if none) or commit a reader group’s position (used by <a href="/icecore-docs/use-cases/agent-mailboxes/">agent mailboxes</a>). A commit behind the group’s position (a late or retried one) changes nothing; <code dir="auto">POST ...&amp;rewind=true</code> takes the group back to the posted position on purpose and raises its <code dir="auto">generation</code></td>
 </tr>
 </tbody>
 </table>
