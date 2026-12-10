@@ -136,6 +136,10 @@ Key fields:</p>
 <td>Memory limits for in-flight requests and resident streams</td>
 </tr>
 <tr>
+<td><code dir="auto">max_writer_logs_per_stream</code></td>
+<td>Writer logs a client may open in one stream on a node (default 1,000,000). Past it a new writer’s append is refused, and the node logs why. Retries, peers’ copies and repair are never refused</td>
+</tr>
+<tr>
 <td><code dir="auto">disk_reserve_bytes</code>, <code dir="auto">memory_reserve_bytes</code></td>
 <td>The write gate: while the data directory’s volume has less than <code dir="auto">disk_reserve_bytes</code> free (default two segments; <code dir="auto">0</code>: off), or the memory available is under <code dir="auto">memory_reserve_bytes</code> (default a tenth of the cgroup’s limit, off without one), clients’ appends are refused with the answer a client retries; repair, retention and deletes go on. <code dir="auto">icecore_write_gate_closed</code> and <code dir="auto">icecore_write_gate_refused_total</code> (by <code dir="auto">resource</code>) say so; <code dir="auto">icecore_write_gate_unknown</code> says a half it cannot measure (a volume that reports no size), which stays open</td>
 </tr>
