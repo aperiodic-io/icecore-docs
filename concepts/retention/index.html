@@ -196,7 +196,7 @@ a table: a node refuses a table made otherwise.</p>
 Nothing but <code dir="auto">protocol</code>, <code dir="auto">metaData</code>, <code dir="auto">add</code>, <code dir="auto">remove</code> and <code dir="auto">txn</code> is written to the log, and no
 checkpoint: a start reads the whole log. The build’s <code dir="auto">export</code> feature carries it (the release
 binaries have it); a node without it refuses an <code dir="auto">export</code> setting.</p>
-<p>On an Enterprise cluster, give every node the same <code dir="auto">export</code> and <code dir="auto">object_store</code>: each stream is
+<p>On a cluster, give every node the same <code dir="auto">export</code> and <code dir="auto">object_store</code>: each stream is
 exported by its archiver, the first node of its list whose heartbeat in the object store is
 fresh, to its tenant’s table (<code dir="auto">&lt;url&gt;/&lt;tenant&gt;</code>; streams of no tenant at <code dir="auto">&lt;url&gt;/_</code>, so no table
 sits inside another). A tenant’s streams may have different archivers, so its table has

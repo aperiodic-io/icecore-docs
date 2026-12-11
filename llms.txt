@@ -10,7 +10,7 @@
 - [Streams & events](https://aperiodic-io.github.io/icecore-docs/concepts/streams/): Append-only event logs, cursors, time-based seeks, live tailing, and automatic context deduplication.
 - [Tenants & keys](https://aperiodic-io.github.io/icecore-docs/concepts/tenants-and-keys/): Prefix-based isolation, runtime API keys, rate limits, quotas, and audit logs.
 - [Writers, epochs & dedup](https://aperiodic-io.github.io/icecore-docs/concepts/writers-and-epochs/): How leaderless writer logs, batch identity, and dedup windows make retries safe without consensus.
-- [Community & Enterprise](https://aperiodic-io.github.io/icecore-docs/editions/): Single-node durability in Community, multi-node clustering and multi-tenancy in Enterprise.
+- [Community & Enterprise](https://aperiodic-io.github.io/icecore-docs/editions/): Durable streams, clusters and replication in the open-source Core; multi-tenancy in Enterprise.
 - [Introduction](https://aperiodic-io.github.io/icecore-docs/): Icecore is the durable stream store for AI agents and real-time event pipelines.
 - [A2A](https://aperiodic-io.github.io/icecore-docs/integrations/a2a/): Serve Agent2Agent (A2A 1.0) endpoints with every task persisted in an owned stream.
 - [AG-UI](https://aperiodic-io.github.io/icecore-docs/integrations/ag-ui/): Persist AG-UI agent threads, replay them to any device over SSE, and steer running agents.
