@@ -72,10 +72,10 @@ for high-throughput producers, consumers, and self-hosted clusters.</p>
 <p>The producer pipelines up to 128 batches (8 MiB) in flight and resends a batch whose outcome is
 unknown verbatim to the next healthy node: a retry is stored once.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="batching-without-linger">Batching without linger</h2><a class="sl-anchor-link" href="#batching-without-linger"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Batching without linger”</span></a></div>
-<p>While 8 of a producer’s appends are unanswered (<code dir="auto">COALESCE_AT</code>), a <code dir="auto">flush</code> does not send its
+<p>While any of a producer’s appends is unanswered (<code dir="auto">COALESCE_AT</code>), a <code dir="auto">flush</code> does not send its
 events as a batch of their own: they join one batch held, up to the batch limits (4,096 events,
-1 MiB), which goes as soon as fewer are unanswered. A burst of <code dir="auto">send</code> then <code dir="auto">flush</code> with no linger
-goes as a few large batches, not one per message; a <code dir="auto">flush</code> below 8 goes at once. A batch, once
+1 MiB), which goes as soon as none is unanswered. A burst of <code dir="auto">send</code> then <code dir="auto">flush</code> with no linger
+goes as a few large batches, not one per message; a <code dir="auto">flush</code> with none unanswered goes at once. A batch, once
 sent, never changes: a retry carries its very bytes. Each <code dir="auto">flush</code> keeps its own outcome, told oldest
 first as below: those that joined a batch are told after its first, acked with it or refused with
 it. <code dir="auto">in_flight</code> counts them as before; <code dir="auto">MAX_IN_FLIGHT</code> counts the batches.</p>
