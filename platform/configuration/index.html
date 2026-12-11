@@ -136,6 +136,14 @@ Key fields:</p>
 <td>Memory limits for in-flight requests and resident streams</td>
 </tr>
 <tr>
+<td><code dir="auto">compacted_stream_bytes_max</code></td>
+<td>Bytes of keys and newest values one compacted stream may hold (default 64 MiB). Past it a put that would grow the map is refused, and the node logs why; puts that do not grow it, retries, peers’ copies and repair are never refused</td>
+</tr>
+<tr>
+<td><code dir="auto">max_held_batches_per_feed</code></td>
+<td>Batches a feed of several streams holds behind gaps in its writer logs (default 65,536). Past it the feed ends with an error saying why, and the node logs it</td>
+</tr>
+<tr>
 <td><code dir="auto">max_writer_logs_per_stream</code></td>
 <td>Writer logs a client may open in one stream on a node (default 1,000,000). Past it a new writer’s append is refused, and the node logs why. Retries, peers’ copies and repair are never refused</td>
 </tr>
@@ -161,8 +169,13 @@ Key fields:</p>
 </tr>
 </tbody>
 </table>
-<p>By default <code dir="auto">serve</code> runs single-threaded for lowest CPU per event; pass <code dir="auto">--runtime multi-thread</code>
-(or <code dir="auto">--threads N</code>) to run a multi-threaded worker pool.</p>
+<p>By default <code dir="auto">serve</code> runs single-threaded (<code dir="auto">current-thread</code>): the least CPU per event, and the
+right choice for a node with one core, or one that shares its cores. Pass <code dir="auto">--runtime multi-thread</code>
+(or <code dir="auto">--threads N</code>) only for a node with two or more cores to itself that needs its peak rate: the
+worker pool’s threads wake each other, which costs CPU wherever the node is not the bottleneck.
+Measured on one node with two cores to itself and one-record batches: 2 threads appended about
+37% more (76k against 55k batches/s) at about 31% more CPU per batch. In a cluster whose bottleneck
+was elsewhere, the second thread took about 45% more of that node’s CPU for the same rate.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="gateway-icecore-gateway">Gateway (<code dir="auto">icecore-gateway</code>)</h2><a class="sl-anchor-link" href="#gateway-icecore-gateway"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Gateway (icecore-gateway)”</span></a></div>
 <p>Start with <code dir="auto">icecore-gateway --config gateway.json</code>. Key fields:</p>
 <table>

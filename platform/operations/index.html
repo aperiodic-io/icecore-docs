@@ -151,6 +151,18 @@ read a position committed by this one and answers that the group has none, so it
 resume where they start without one (<code dir="auto">Start::Committed</code>’s fallback). Roll back only before
 groups commit on this release, or expect those readers to read again from their fallback.</li>
 </ul></div></aside>
+<aside aria-label="Compacted streams: a cap on their newest values (compacted_stream_bytes_max)" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Compacted streams: a cap on their newest values (<code dir="auto">compacted_stream_bytes_max</code>)</p><div class="starlight-aside__content"><p>From this release a compacted stream’s map of newest values holds at most
+<code dir="auto">compacted_stream_bytes_max</code> bytes of keys and values (64 MiB unless the config says
+otherwise). A stream already past it at the upgrade still serves every value, and takes puts
+that do not grow it (a value no longer than the one it replaces); a put that would grow it is
+refused, and the node logs why. Raise the cap in the config before the upgrade for a stream
+that must keep growing. <code dir="auto">Latest</code> on a stream whose newest values do not fit one answer (about
+4 MiB of keys and values) now says to read the stream from a consumer, where before its answer
+was refused by the client as a frame too long.</p></div></aside>
+<aside aria-label="Tenant classes: a quota of reader groups (control-plane state format 8)" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Tenant classes: a quota of reader groups (control-plane state format 8)</p><div class="starlight-aside__content"><p>A tenant’s class may now set the reader groups its keys commit under
+(<code dir="auto">icecore-node class --tenant &lt;id&gt; --position-groups-max &lt;n&gt;</code>). Once any tenant’s class
+sets it, the control plane’s state is format 8, which a node of the previous release refuses:
+set it only after every node runs this release. A tenant without it is unchanged.</p></div></aside>
 <p>Upgrade in this order:</p>
 <ol>
 <li><strong>Storage nodes, one at a time.</strong> Wait for <code dir="auto">/health</code> (<code dir="auto">200</code>) and repair catch-up before
