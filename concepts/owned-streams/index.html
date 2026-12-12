@@ -123,6 +123,11 @@ stream, takeover is always an explicit decision.</p>
 <li><strong>Sticky gateway routing.</strong> Over HTTP, the gateway holds the active owner state in memory.
 Route requests for a given stream to the same gateway (for example, by hashing the stream
 name at your load balancer) so <code dir="auto">409 reclaim</code> occurs only after a gateway restart.</li>
+<li><strong>The native SDKs work the same way.</strong> The Rust and Go SDKs send each operation (claim,
+append, read, fork) to one node, which runs the owner for them and holds it in memory as the
+gateway does: if that node restarts, the next request is answered <code dir="auto">reclaim</code> (Rust:
+<code dir="auto">Error::reclaim</code>; Go: an <code dir="auto">*OwnerAnswer</code> with code <code dir="auto">reclaim</code>), and you claim again. An event
+can be up to the frame’s size (16 MiB, less a MiB for the request).</li>
 <li><strong>Retention preserves numbering.</strong> Trimming old events from an owned stream never resets its
 sequence numbers; the next claim’s <code dir="auto">next_seq</code> continues monotonically. Nodes that were offline
 during retention learn the trimmed floor on the next takeover.</li>
